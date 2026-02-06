@@ -19,8 +19,8 @@ app.use(cookieParser())
 app.use(express.json())
 
 app.use(cors({
-    origin : "http://localhost:5173",
-    methods : ["GET", "POST", "PUT", "DELETE"],
+    // origin : "http://localhost:5173",
+    // methods : ["GET", "POST", "PUT", "DELETE"],
     credentials : true
 }))
 // mongodb -> connection string
@@ -40,10 +40,10 @@ app.use("/api", CommentRoutes)
 app.get("/", (req, res) => {
     return res.send("<h1>Linkedin Backend Project!</h1>")
 })
-// register -> (POST) http://localhost:4000/api/register
+// register -> (POST)https://vercel.com/deepaks-projects-2de7d8a7/linkedin-clone/api/register
 
 // server-> http://localhost:4000
-
-app.listen(process.env.PORT, () => {
-    console.log("Server is running on port ", process.env.PORT)
-})
+module.exports = app;
+// app.listen(process.env.PORT, () => {
+//     console.log("Server is running on port ", process.env.PORT)
+// })
